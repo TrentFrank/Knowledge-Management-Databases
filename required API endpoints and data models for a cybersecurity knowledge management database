@@ -1,0 +1,65 @@
+### Required API Endpoints
+
+- **GET /resources**  
+  Retrieve all knowledge database resources, supporting filter parameters (e.g., by tags, author, type).
+- **GET /resources/:id**  
+  Fetch a single resource by its unique identifier.
+- **POST /resources**  
+  Create a new knowledge resource entry in the database.
+- **PATCH /resources/:id**  
+  Update an existing resource, enabling changes to tags, links, or other fields.
+- **DELETE /resources/:id**  
+  Remove or archive a resource from the database.
+- **GET /tags**  
+  Get a list of all available tags for categorizing resources and articles.
+- **POST /tags**  
+  Create a new tag for use in classification.
+- **GET /incidents**  
+  Retrieve stored incident records with filtering by date, severity, status, and related resources.
+- **GET /users/tags**  
+  Associate a user with domain knowledge tags or learning progress.
+
+### Required Data Models
+
+- **Resource**
+  ```json
+  {
+    "resource_id": "string",
+    "title": "string",
+    "description": "string",
+    "tags": ["string"],
+    "created_by": "string",
+    "content_url": "string",
+    "created_at": "datetime"
+  }
+  ```
+- **Incident**
+  ```json
+  {
+    "incident_id": "string",
+    "title": "string",
+    "description": "string",
+    "date_reported": "datetime",
+    "severity": "string",
+    "status": "string",
+    "related_resources": ["resource_id"]
+  }
+  ```
+- **Tag**
+  ```json
+  {
+    "tag_id": "string",
+    "name": "string",
+    "description": "string"
+  }
+  ```
+- **UserTag**
+  ```json
+  {
+    "user_id": "string",
+    "tags": ["tag_id"],
+    "last_updated": "datetime"
+  }
+  ```
+
+These endpoints and models support a robust, scalable knowledge management system for cybersecurity, enabling classification, auditing, and user engagement
